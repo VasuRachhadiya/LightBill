@@ -8,6 +8,7 @@ import {
   formatJavaDouble,
   formatShareSummary,
 } from './billCalculator.ts';
+import { parseSavedHistoryJson } from './storageValidation.ts';
 
 test('calculateLightBill matches Bill.java exact logic and variable names', () => {
   const result = calculateLightBill({
@@ -121,4 +122,43 @@ test('formatBillConsoleOutput and formatShareSummary match Bill.java strings', (
   assert.equal(formatJavaDouble(8), '8.0');
   assert.equal(formatJavaDouble(8.25), '8.25');
   assert.equal(formatAmount(Number.NaN), '—');
+});
+
+test('parseSavedHistoryJson safely filters malformed or tampered storage payloads', () => {
+  assert.deepEqual(parseSavedHistoryJson(null), []);
+  assert.deepEqual(parseSavedHistoryJson('not-json'), []);
+  assert.deepEqual(parseSavedHistoryJson('{"not":"array"}'), []);
+
+  const valid = {
+    id: 'entry-1',
+    savedAt: '2026-12-07T12:00:00.000Z',
+    result: calculateLightBill({
+      up_unit: 1480,
+      old_up_unit: 1320,
+      total_bill: 3840,
+      total_unit: 480,
+    }),
+  };
+  const invalidZeroUnit = {
+    id: 'bad-1',
+    savedAt: '2026-12-07T12:00:00.000Z',
+    result: { ...valid.result, total_unit: 0 },
+  };
+  const invalidDate = {
+    id: 'bad-2',
+    savedAt: 'invalid-date',
+    result: valid.result,
+  };
+  const invalidType = {
+    id: 123,
+    savedAt: '2026-12-07T12:00:00.000Z',
+    result: valid.result,
+  };
+
+  const parsed = parseSavedHistoryJson(
+    JSON.stringify([valid, invalidZeroUnit, invalidDate, invalidType])
+  );
+  assert.equal(parsed.length, 1);
+  assert.equal(parsed[0].id, 'entry-1');
+  assert.equal(parsed[0].result.up_bill, 1280);
 });

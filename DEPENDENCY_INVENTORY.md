@@ -1,0 +1,116 @@
+# Dependency Inventory (Direct & Transitive)
+
+Generated deterministically from `package-lock.json` and `sbom.cdx.json` (CycloneDX 1.5).
+
+- **Total packages:** 106
+- **Runtime / Production scope (`required`):** 9
+- **Development / Build scope (`excluded`):** 97
+
+| Package | Version | Scope | License (SPDX) | Repository |
+| --- | --- | --- | --- | --- |
+| `@emnapi/core` | 1.11.3 | Dev / Build | MIT | git+https://github.com/toyobayashi/emnapi.git |
+| `@emnapi/runtime` | 1.11.3 | Dev / Build | MIT | git+https://github.com/toyobayashi/emnapi.git |
+| `@emnapi/wasi-threads` | 1.2.3 | Dev / Build | MIT | git+https://github.com/toyobayashi/emnapi.git |
+| `@fontsource/jetbrains-mono` | 5.3.1 | Runtime / Prod | OFL-1.1 | git+https://github.com/fontsource/font-files.git |
+| `@fontsource/plus-jakarta-sans` | 5.3.1 | Runtime / Prod | OFL-1.1 | git+https://github.com/fontsource/font-files.git |
+| `@fontsource/space-grotesk` | 5.3.1 | Runtime / Prod | OFL-1.1 | git+https://github.com/fontsource/font-files.git |
+| `@jridgewell/gen-mapping` | 0.3.13 | Dev / Build | MIT | git+https://github.com/jridgewell/sourcemaps.git |
+| `@jridgewell/remapping` | 2.3.5 | Dev / Build | MIT | git+https://github.com/jridgewell/sourcemaps.git |
+| `@jridgewell/resolve-uri` | 3.1.3 | Dev / Build | MIT | https://github.com/jridgewell/resolve-uri |
+| `@jridgewell/sourcemap-codec` | 1.6.0 | Dev / Build | MIT | git+https://github.com/jridgewell/sourcemaps.git |
+| `@jridgewell/trace-mapping` | 0.3.31 | Dev / Build | MIT | git+https://github.com/jridgewell/sourcemaps.git |
+| `@napi-rs/wasm-runtime` | 1.2.2 | Dev / Build | MIT | git+https://github.com/napi-rs/napi-rs.git |
+| `@oxc-project/types` | 0.160.0 | Dev / Build | MIT | git+https://github.com/oxc-project/oxc.git |
+| `@rolldown/binding-android-arm-eabi` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-android-arm64` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-darwin-arm64` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-darwin-x64` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-freebsd-x64` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-arm-gnueabihf` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-arm64-gnu` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-arm64-musl` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-ppc64-gnu` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-s390x-gnu` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-x64-gnu` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-linux-x64-musl` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-openharmony-arm64` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-wasm32-wasi` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-win32-arm64-msvc` | 1.3.4 | Dev / Build | MIT | UNVERIFIED |
+| `@rolldown/binding-win32-x64-msvc` | 1.3.4 | Dev / Build | MIT | git+https://github.com/rolldown/rolldown.git |
+| `@rolldown/pluginutils` | 1.1.1 | Dev / Build | MIT | git+https://github.com/rolldown/plugins.git |
+| `@tailwindcss/node` | 4.3.5 | Dev / Build | MIT | https://github.com/tailwindlabs/tailwindcss.git |
+| `@tailwindcss/oxide` | 4.3.5 | Dev / Build | MIT | git+https://github.com/tailwindlabs/tailwindcss.git |
+| `@tailwindcss/oxide-android-arm64` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-darwin-arm64` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-darwin-x64` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-freebsd-x64` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-linux-arm-gnueabihf` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-linux-arm64-gnu` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-linux-arm64-musl` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-linux-x64-gnu` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-linux-x64-musl` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-wasm32-wasi` | 4.3.5 | Dev / Build | MIT | git+https://github.com/tailwindlabs/tailwindcss.git |
+| `@tailwindcss/oxide-win32-arm64-msvc` | 4.3.5 | Dev / Build | MIT | UNVERIFIED |
+| `@tailwindcss/oxide-win32-x64-msvc` | 4.3.5 | Dev / Build | MIT | git+https://github.com/tailwindlabs/tailwindcss.git |
+| `@tailwindcss/vite` | 4.3.5 | Dev / Build | MIT | https://github.com/tailwindlabs/tailwindcss.git |
+| `@tybys/wasm-util` | 0.10.3 | Dev / Build | MIT | https://github.com/toyobayashi/wasm-util.git |
+| `@types/react` | 19.3.3 | Runtime / Prod | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| `@types/react-dom` | 19.3.0 | Dev / Build | MIT | https://github.com/DefinitelyTyped/DefinitelyTyped.git |
+| `@typescript/typescript-aix-ppc64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-darwin-arm64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-darwin-x64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-freebsd-arm64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-freebsd-x64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-arm` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-arm64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-loong64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-mips64el` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-ppc64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-riscv64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-s390x` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-linux-x64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-netbsd-arm64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-netbsd-x64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-openbsd-arm64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-openbsd-x64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-sunos-x64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-win32-arm64` | 7.0.2 | Dev / Build | Apache-2.0 | UNVERIFIED |
+| `@typescript/typescript-win32-x64` | 7.0.2 | Dev / Build | Apache-2.0 | https://github.com/microsoft/TypeScript.git |
+| `@vitejs/plugin-react` | 6.3.1 | Dev / Build | MIT | git+https://github.com/vitejs/vite-plugin-react.git |
+| `csstype` | 3.2.4 | Runtime / Prod | MIT | https://github.com/frenic/csstype |
+| `detect-libc` | 2.1.2 | Dev / Build | Apache-2.0 | git://github.com/lovell/detect-libc.git |
+| `enhanced-resolve` | 5.27.2 | Dev / Build | MIT | git+https://github.com/webpack/enhanced-resolve.git |
+| `fdir` | 6.5.0 | Dev / Build | MIT | git+https://github.com/thecodrr/fdir.git |
+| `fsevents` | 2.3.3 | Dev / Build | MIT | UNVERIFIED |
+| `graceful-fs` | 4.2.12 | Dev / Build | BlueOak-1.0.0 | https://github.com/isaacs/node-graceful-fs |
+| `jiti` | 2.7.0 | Dev / Build | MIT | unjs/jiti |
+| `lightningcss` | 1.33.0 | Dev / Build | MPL-2.0 | https://github.com/parcel-bundler/lightningcss.git |
+| `lightningcss-android-arm64` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-darwin-arm64` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-darwin-x64` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-freebsd-x64` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-linux-arm-gnueabihf` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-linux-arm64-gnu` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-linux-arm64-musl` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-linux-x64-gnu` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-linux-x64-musl` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-win32-arm64-msvc` | 1.33.0 | Dev / Build | MPL-2.0 | UNVERIFIED |
+| `lightningcss-win32-x64-msvc` | 1.33.0 | Dev / Build | MPL-2.0 | https://github.com/parcel-bundler/lightningcss.git |
+| `lucide-react` | 1.88.0 | Runtime / Prod | ISC | https://github.com/lucide-icons/lucide.git |
+| `magic-string` | 1.4.5 | Dev / Build | MIT | git+https://github.com/Rich-Harris/magic-string.git |
+| `nanoid` | 3.3.20 | Dev / Build | MIT | ai/nanoid |
+| `napi-windows-process-start-time` | 0.1.0 | Dev / Build | MIT | git+https://github.com/sapphi-red/napi-windows-process-start-time.git |
+| `picocolors` | 1.1.1 | Dev / Build | ISC | alexeyraspopov/picocolors |
+| `picomatch` | 4.0.7 | Dev / Build | MIT | micromatch/picomatch |
+| `postcss` | 8.5.34 | Dev / Build | MIT | postcss/postcss |
+| `react` | 19.3.1 | Runtime / Prod | MIT | https://github.com/react/react.git |
+| `react-dom` | 19.3.1 | Runtime / Prod | MIT | https://github.com/react/react.git |
+| `rolldown` | 1.3.4 | Dev / Build | MIT | git+https://github.com/rolldown/rolldown.git |
+| `scheduler` | 0.28.0 | Runtime / Prod | MIT | https://github.com/react/react.git |
+| `source-map-js` | 1.3.0 | Dev / Build | BSD-3-Clause | 7rulnik/source-map-js |
+| `tailwindcss` | 4.3.5 | Dev / Build | MIT | https://github.com/tailwindlabs/tailwindcss.git |
+| `tapable` | 2.3.6 | Dev / Build | MIT | https://github.com/webpack/tapable.git |
+| `tinyglobby` | 0.2.17 | Dev / Build | MIT | git+https://github.com/SuperchupuDev/tinyglobby.git |
+| `tslib` | 2.8.1 | Dev / Build | 0BSD | https://github.com/Microsoft/tslib.git |
+| `typescript` | 7.0.2 | Dev / Build | Apache-2.0 | https://github.com/microsoft/TypeScript.git |
+| `vite` | 8.4.1 | Dev / Build | MIT | git+https://github.com/vitejs/vite.git |

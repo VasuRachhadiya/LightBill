@@ -1,0 +1,35 @@
+LightBill Third-Party Notices and Attribution
+===============================================
+
+This software bundles or links to the following third-party open-source
+components and font software. Each component remains subject to its own
+original copyright notice and license terms.
+
+1. React, React DOM, and Scheduler (MIT License)
+------------------------------------------------
+Copyright (c) Meta Platforms, Inc. and affiliates.
+Licensed under the MIT License.
+
+2. Lucide Icons (ISC License) & Feather Icons (MIT License)
+-----------------------------------------------------------
+Copyright (c) 2026 Lucide Icons and Contributors (ISC License).
+Portions derived from the Feather project:
+Copyright (c) 2013-present Cole Bemis (MIT License).
+
+3. Space Grotesk Font Software (SIL Open Font License 1.1)
+----------------------------------------------------------
+Copyright 2020 The Space Grotesk Project Authors
+(https://github.com/floriankarsten/space-grotesk)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+4. Plus Jakarta Sans Font Software (SIL Open Font License 1.1)
+--------------------------------------------------------------
+Copyright 2020 The Plus Jakarta Sans Project Authors
+(https://github.com/tokotype/PlusJakartaSans)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).
+
+5. JetBrains Mono Font Software (SIL Open Font License 1.1)
+-----------------------------------------------------------
+Copyright 2020 The JetBrains Mono Project Authors
+(https://github.com/JetBrains/JetBrainsMono)
+Licensed under the SIL Open Font License, Version 1.1 (OFL-1.1).

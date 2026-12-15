@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Moon, Sun, Zap } from 'lucide-react';
+import { Moon, ShieldCheck, Sun, Trash2, X, Zap } from 'lucide-react';
 import { BillInputPanel, type BillFormValues } from './components/BillInputPanel';
 import { BillOutputCards } from './components/BillOutputCards';
 import { ElectricGridCanvas } from './components/ElectricGridCanvas';
@@ -9,6 +9,7 @@ import {
 } from './components/FormulaAndConsoleDrawer';
 import { MeterSplitVisualizer } from './components/MeterSplitVisualizer';
 import { calculateLightBill } from './lib/billCalculator';
+import { parseSavedHistoryJson } from './lib/storageValidation';
 
 const SAMPLE_VALUES: BillFormValues = {
   up_unit: '1480',
@@ -55,13 +56,11 @@ export default function App() {
   });
 
   const [values, setValues] = useState<BillFormValues>(SAMPLE_VALUES);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
 
   const [history, setHistory] = useState<SavedBillEntry[]>(() => {
     try {
-      const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? (parsed as SavedBillEntry[]) : [];
+      return parseSavedHistoryJson(localStorage.getItem(HISTORY_STORAGE_KEY));
     } catch {
       return [];
     }
@@ -173,8 +172,27 @@ export default function App() {
     persistHistory([]);
   };
 
+  const handleClearAllLocalData = () => {
+    setHistory([]);
+    setCurrencyPrefix('');
+    setTheme('dark');
+    try {
+      localStorage.removeItem(HISTORY_STORAGE_KEY);
+      localStorage.removeItem(CURRENCY_STORAGE_KEY);
+      localStorage.removeItem(THEME_STORAGE_KEY);
+    } catch {
+      // Ignore storage removal errors
+    }
+  };
+
   return (
     <div className="relative min-h-screen overflow-x-hidden">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-xl focus:bg-amber-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-slate-950 focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <ElectricGridCanvas upRatio={upRatio} theme={theme} />
 
       <div className="relative z-10 mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-5 sm:px-6 lg:px-8">
@@ -246,7 +264,7 @@ export default function App() {
             <a
               href="https://github.com/VasuRachhadiya/LightBill"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/80 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700/80 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-700"
             >
               <svg
@@ -294,7 +312,7 @@ export default function App() {
         </section>
 
         {/* Main Workspace Grid */}
-        <main className="flex-1 space-y-6">
+        <main id="main-content" className="flex-1 space-y-6">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
             <div className="min-w-0 lg:col-span-5">
               <BillInputPanel
@@ -339,15 +357,112 @@ export default function App() {
 
         {/* Footer */}
         <footer className="no-print mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/70 pt-4 text-xs text-slate-500 dark:border-slate-800/80 dark:text-slate-400">
-          <span>
-            LightBill • Faithful web interface for{' '}
-            <code className="font-mono">Bill.java</code>
-          </span>
+          <div className="flex flex-wrap items-center gap-3">
+            <span>
+              LightBill • Faithful web interface for{' '}
+              <code className="font-mono">Bill.java</code>
+            </span>
+            <button
+              type="button"
+              onClick={() => setPrivacyOpen(true)}
+              className="inline-flex cursor-pointer items-center gap-1 rounded-lg border border-slate-200/80 bg-white/60 px-2.5 py-1 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:bg-slate-800"
+            >
+              <ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />
+              Privacy &amp; Local Data
+            </button>
+          </div>
           <span className="font-mono text-[11px]">
             used_up_unit • one_unit_price • up_bill • down_bill
           </span>
         </footer>
       </div>
+
+      {/* Accessible Privacy & Local Data Notice Modal */}
+      {privacyOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="privacy-modal-title"
+          className="no-print fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+        >
+          <div className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl dark:border-slate-800 dark:bg-slate-900">
+            <div className="flex items-start justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-500 ring-1 ring-emerald-500/30">
+                  <ShieldCheck className="h-4.5 w-4.5" />
+                </span>
+                <div>
+                  <h2
+                    id="privacy-modal-title"
+                    className="font-display text-base font-bold text-slate-950 dark:text-white"
+                  >
+                    Privacy &amp; Local Storage Notice
+                  </h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
+                    Client-side computation • Zero tracking cookies
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setPrivacyOpen(false)}
+                aria-label="Close privacy notice"
+                className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p>
+                <strong className="text-slate-900 dark:text-white">
+                  100% Local Calculation:
+                </strong>{' '}
+                All meter readings and electricity split calculations run directly
+                inside your browser. LightBill has no backend database and does
+                not upload your bill numbers or history to any server.
+              </p>
+              <p>
+                <strong className="text-slate-900 dark:text-white">
+                  Browser Storage Only:
+                </strong>{' '}
+                Your theme choice, currency symbol preference, and optional saved
+                bill snapshots are stored locally in{' '}
+                <code className="font-mono">localStorage</code> on your device
+                until you clear them. No analytics, advertising trackers, or
+                third-party font CDNs are loaded.
+              </p>
+              <p>
+                <strong className="text-slate-900 dark:text-white">
+                  Hosting &amp; Verification:
+                </strong>{' '}
+                Standard HTTP delivery via Vercel processes routine network
+                request metadata (such as your IP address) to serve static
+                assets. Always verify final split amounts against your official
+                electricity utility bill before payment.
+              </p>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 pt-4 dark:border-slate-800">
+              <button
+                type="button"
+                onClick={handleClearAllLocalData}
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3 py-2 text-xs font-semibold text-rose-600 transition hover:bg-rose-500/20 dark:text-rose-300"
+              >
+                <Trash2 className="h-3.5 w-3.5" />
+                Clear All Local Data
+              </button>
+              <button
+                type="button"
+                onClick={() => setPrivacyOpen(false)}
+                className="cursor-pointer rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
